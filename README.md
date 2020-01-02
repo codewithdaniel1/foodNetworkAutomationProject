@@ -50,3 +50,5 @@ In your terminal type:
     npm run test
     
 This will run all 3 PARTS of my Automation!
+
+The saved recipe text from the second exercise is in [testAssets/](testAssets/).
