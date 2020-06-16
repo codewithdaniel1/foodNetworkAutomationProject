@@ -6,15 +6,19 @@ const folder = args[0] || path.join(__dirname, 'sample');
 function text(dir, filename) {
   return fs.readFileSync(path.join(dir, filename), 'utf8').trim();
 }
+function lines(value) {
+  return value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+}
+
 function loadRecipe(dir) {
       return {
         title: text(dir, 'title.txt'),
-        ingredients: text(dir, 'ingredients.txt'),
-        directions: text(dir, 'directions.txt')
+        ingredients: lines(text(dir, 'ingredients.txt')),
+        directions: lines(text(dir, 'directions.txt'))
       };
     }
 
 const recipe = loadRecipe(folder);
 console.log(recipe.title);
-console.log(recipe.ingredients);
-console.log(recipe.directions);
+console.log(recipe.ingredients.join('\n'));
+console.log(recipe.directions.join('\n'));
