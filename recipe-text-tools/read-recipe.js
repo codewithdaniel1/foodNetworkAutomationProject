@@ -19,6 +19,10 @@ function loadRecipe(dir) {
     }
 
 const recipe = loadRecipe(folder);
-console.log(recipe.title);
-console.log(recipe.ingredients.join('\n'));
-console.log(recipe.directions.join('\n'));
+if (args[1] === '--json') {
+  console.log(JSON.stringify(recipe, null, 2));
+} else {
+  console.log(recipe.title);
+  console.log(recipe.ingredients.join('\n'));
+  console.log(recipe.directions.join('\n'));
+}
