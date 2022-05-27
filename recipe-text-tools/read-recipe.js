@@ -12,7 +12,7 @@ function lines(value) {
 
 function loadRecipe(dir) {
       return {
-        title: text(dir, 'title.txt'),
+        title: text(dir, fs.existsSync(path.join(dir, 'title.txt')) ? 'title.txt' : 'dinnerDish.txt'),
         ingredients: lines(text(dir, 'ingredients.txt')),
         directions: lines(text(dir, 'directions.txt'))
       };
