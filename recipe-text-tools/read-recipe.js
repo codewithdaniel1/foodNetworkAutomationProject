@@ -11,12 +11,17 @@ function lines(value) {
 }
 
 function loadRecipe(dir) {
-      return {
-        title: text(dir, fs.existsSync(path.join(dir, 'title.txt')) ? 'title.txt' : 'dinnerDish.txt'),
-        ingredients: lines(text(dir, 'ingredients.txt')),
-        directions: lines(text(dir, 'directions.txt'))
-      };
-    }
+  const titleFile = fs.existsSync(path.join(dir, 'title.txt')) ? 'title.txt' : 'dinnerDish.txt';
+  const recipe = {
+    title: text(dir, titleFile),
+    ingredients: lines(text(dir, 'ingredients.txt')),
+    directions: lines(text(dir, 'directions.txt'))
+  };
+  if (!recipe.title || !recipe.ingredients.length || !recipe.directions.length) {
+    throw new Error('The recipe export has an empty section');
+  }
+  return recipe;
+}
 
 const recipe = loadRecipe(folder);
 if (args[1] === '--json') {
