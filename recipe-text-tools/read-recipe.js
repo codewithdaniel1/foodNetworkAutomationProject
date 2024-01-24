@@ -23,9 +23,24 @@ function loadRecipe(dir) {
   return recipe;
 }
 
+
+function markdown(recipe) {
+  return [
+    '# ' + recipe.title,
+    '',
+    '## Ingredients',
+    ...recipe.ingredients.map(line => '- ' + line),
+    '',
+    '## Directions',
+    ...recipe.directions.map((line, index) => (index + 1) + '. ' + line)
+  ].join('\n');
+}
+
 const recipe = loadRecipe(folder);
 if (args[1] === '--json') {
   console.log(JSON.stringify(recipe, null, 2));
+} else if (args[1] === '--markdown') {
+  console.log(markdown(recipe));
 } else {
   console.log(recipe.title);
   console.log(recipe.ingredients.join('\n'));
