@@ -52,3 +52,5 @@ In your terminal type:
 This will run all 3 PARTS of my Automation!
 
 The saved recipe text from the second exercise is in [testAssets/](testAssets/).
+
+The [recipe text utility](recipe-text-tools/) can format a saved sample as Markdown without running the browser tests.
